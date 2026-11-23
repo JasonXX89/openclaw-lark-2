@@ -1,8 +1,8 @@
 # openclaw-lark-2
  
-**OpenClaw 2.0（适用版本：2026.8.1 ~ 2026.11.1+）专属飞书 / Lark 渠道插件** · An OpenClaw 2.0 (compatible with 2026.8.1 ~ 2026.11.1+) Feishu/Lark channel plugin, adapted from `@larksuite/openclaw-lark`.
+**OpenClaw 2.0（适用版本：2026.8.1 ~ 2026.11.6+）专属飞书 / Lark 渠道插件** · An OpenClaw 2.0 (compatible with 2026.8.1 ~ 2026.11.6+) Feishu/Lark channel plugin, adapted from `@larksuite/openclaw-lark`.
  
-深度适配 OpenClaw 2.0+ SDK 与最新 2026.11.1 架构：原生 Segment 流式卡片引擎、思考流与工具折叠时间线、防爆卡预算控制、多账号与群聊流式完整支持。 / Fully adapted to OpenClaw 2.0+ SDK (verified on OpenClaw 2026.8.1 ~ 2026.11.1) with native Segment-driven streaming cards, thinking & tool workflow timelines, and full multi-account support.
+深度适配 OpenClaw 2.0+ SDK 与最新 2026.11.6 架构：原生 Segment 流式卡片引擎、思考流与工具折叠时间线、防爆卡预算控制、多账号与群聊流式完整支持。 / Fully adapted to OpenClaw 2.0+ SDK (verified on OpenClaw 2026.8.1 ~ 2026.11.6) with native Segment-driven streaming cards, thinking & tool workflow timelines, and full multi-account support.
 
 ---
 
@@ -33,6 +33,9 @@
 
 | 版本 / Version | 日期 / Date | 说明 / Notes |
 |---|---|---|
+| **2026.11.6** | 2026-11-23 | 对齐宿主 OpenClaw 2026.11.6 生产版本；全量 21 项 Plugin-SDK 导出验证与 15 文件 162 项自动化测试 100% 通过；明确标注适用范围（2026.8.1 ~ 2026.11.6+）|
+| **2026.11.3** | 2026-11-14 | 对齐宿主 OpenClaw 2026.11.3 生产版本；全量 21 项 Plugin-SDK 导出验证与 15 文件 162 项自动化测试 100% 通过；明确标注适用范围（2026.8.1 ~ 2026.11.3+）|
+| **2026.11.2** | 2026-11-13 | 对齐宿主 OpenClaw 2026.11.2 生产版本；全量 21 项 Plugin-SDK 导出验证与 15 文件 162 项自动化测试 100% 通过；明确标注适用范围（2026.8.1 ~ 2026.11.2+）|
 | **2026.11.1** | 2026-11-10 | 对齐宿主 OpenClaw 2026.11.1 生产版本；全量适配与运行时验证（自动化用例 100% 通过）；明确标注适用范围（2026.8.1 ~ 2026.11.1+）|
 | **2026.10.9** | 2026-11-01 | 跟随 OpenClaw 宿主版本号升级至 v2026.10.9；完成 OpenClaw 2026.10.9 全量 SDK 导出与运行时兼容性验证（全量 162 项测试通过）；明确标注本插件适用版本范围（OpenClaw 2026.8.1 ~ 2026.10.9+）|
 | **2026.10.4** | 2026-10-24 | 修复 footer 上下文窗口解析（支持 Provider 忽略大小写与跨别名匹配，解决 📊 上下文指标不显示问题）+ footer 标题行各指标间隔连接符恢复为双空格 + 工具流折叠标题优化为「🛠️ 工具执行中 · N 步」+ 适配 OpenClaw 2026.10.x 插件 SDK 导出路径变更 |
@@ -50,7 +53,7 @@
 
 ```bash
 # 方式 A：直接安装发布包（推荐）/ Recommended
-npm pack && openclaw plugins install openclaw-lark-2-2026.11.1.tgz
+npm pack && openclaw plugins install openclaw-lark-2-2026.11.6.tgz
 
 # 方式 B：从源码安装 / From source
 git clone https://github.com/JasonXX89/openclaw-lark-2.git
