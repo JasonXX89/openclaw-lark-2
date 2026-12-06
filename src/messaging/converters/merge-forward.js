@@ -23,6 +23,9 @@ exports.convertMergeForward = void 0;
 const lark_logger_1 = require("../../core/lark-logger.js");
 const content_converter_helpers_1 = require("./content-converter-helpers.js");
 const log = (0, lark_logger_1.larkLogger)('converters/merge-forward');
+const MAX_FORWARD_DEPTH = 16;
+const MAX_FORWARD_NODES = 1000;
+const FORWARD_TRUNCATION_NOTICE = '[forwarded message tree truncated]';
 /**
  * Recursively expand a merge_forward message.
  *
@@ -59,13 +62,18 @@ async function expand(accountId, messageId, resolveUserName, batchResolveNames, 
         });
         return '<forwarded_messages/>';
     }
-    if (items.length === 0) {
+    if (!Array.isArray(items) || items.length === 0) {
         return '<forwarded_messages/>';
     }
+    const hasMoreItems = items.length > MAX_FORWARD_NODES;
+    if (hasMoreItems) {
+        log.warn(`forwarded message item limit reached (${items.length} > ${MAX_FORWARD_NODES})`, { messageId });
+    }
     // --- Phase 2: Build children map ---
-    const childrenMap = buildChildrenMap(items, messageId);
+    const limitedItems = items.slice(0, MAX_FORWARD_NODES);
+    const childrenMap = buildChildrenMap(limitedItems, messageId);
     // --- Phase 2.5: Batch resolve sender names (via callback) ---
-    const senderIds = collectSenderIds(items, messageId);
+    const senderIds = collectSenderIds(limitedItems, messageId);
     if (senderIds.length > 0 && batchResolveNames) {
         try {
             await batchResolveNames(senderIds);
@@ -77,7 +85,8 @@ async function expand(accountId, messageId, resolveUserName, batchResolveNames, 
         }
     }
     // --- Phase 3: Format tree recursively ---
-    return formatSubTree(messageId, childrenMap, accountId, resolveUserName, convertContent);
+    const content = await formatSubTree(messageId, childrenMap, accountId, resolveUserName, convertContent, 0, new Set(), { remaining: MAX_FORWARD_NODES });
+    return hasMoreItems ? appendTruncationNotice(content) : content;
 }
 // ---------------------------------------------------------------------------
 // Tree building
@@ -148,13 +157,29 @@ function collectSenderIds(items, rootMessageId) {
  * directly (no additional API calls). For other message types it
  * delegates to `convertMessageContent`.
  */
-async function formatSubTree(parentId, childrenMap, accountId, resolveUserName, convertContent) {
+async function formatSubTree(parentId, childrenMap, accountId, resolveUserName, convertContent, depth, ancestors, budget) {
+    if (ancestors.has(parentId)) {
+        log.warn('cycle found in forwarded message tree', { messageId: parentId });
+        return FORWARD_TRUNCATION_NOTICE;
+    }
+    if (depth >= MAX_FORWARD_DEPTH) {
+        log.warn('forwarded message depth limit reached', { messageId: parentId, depth });
+        return FORWARD_TRUNCATION_NOTICE;
+    }
     const children = childrenMap.get(parentId);
     if (!children || children.length === 0) {
         return '<forwarded_messages/>';
     }
     const parts = [];
+    const nextAncestors = new Set(ancestors);
+    nextAncestors.add(parentId);
     for (const item of children) {
+        if (budget.remaining <= 0) {
+            log.warn('forwarded message node limit reached', { messageId: parentId, limit: MAX_FORWARD_NODES });
+            parts.push(FORWARD_TRUNCATION_NOTICE);
+            break;
+        }
+        budget.remaining -= 1;
         try {
             const msgType = item.msg_type ?? 'text';
             const senderId = item.sender?.id ?? 'unknown';
@@ -166,7 +191,7 @@ async function formatSubTree(parentId, childrenMap, accountId, resolveUserName, 
                 // Recurse into nested merge_forward via the tree — no API call
                 const nestedId = item.message_id;
                 if (nestedId) {
-                    content = await formatSubTree(nestedId, childrenMap, accountId, resolveUserName, convertContent);
+                    content = await formatSubTree(nestedId, childrenMap, accountId, resolveUserName, convertContent, depth + 1, nextAncestors, budget);
                 }
                 else {
                     content = '<forwarded_messages/>';
@@ -206,6 +231,12 @@ async function formatSubTree(parentId, childrenMap, accountId, resolveUserName, 
         return '<forwarded_messages/>';
     }
     return `<forwarded_messages>\n${parts.join('\n')}\n</forwarded_messages>`;
+}
+
+function appendTruncationNotice(content) {
+    return content.endsWith('</forwarded_messages>')
+        ? `${content.slice(0, -'</forwarded_messages>'.length)}\n${FORWARD_TRUNCATION_NOTICE}\n</forwarded_messages>`
+        : `${content}\n${FORWARD_TRUNCATION_NOTICE}`;
 }
 // ---------------------------------------------------------------------------
 // Helpers

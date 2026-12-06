@@ -1,7 +1,7 @@
 {
   "name": "@mirr0ch1/openclaw-lark-2",
-  "version": "2026.11.6",
-  "description": "OpenClaw 2.0 (2026.8.1 ~ 2026.11.6+) 专属飞书/Lark 渠道插件 — 原生 Segment 流式卡片、思考流与工具折叠时间线、完整多账号支持",
+  "version": "2026.12.2",
+  "description": "OpenClaw 2.0 (2026.8.1 ~ 2026.12.2+) 专属飞书/Lark 渠道插件 — 原生 Segment 流式卡片、思考流与工具折叠时间线、完整多账号支持",
   "exports": {
     ".": {
       "types": "./index.d.ts",
@@ -11,7 +11,20 @@
   "main": "./index.js",
   "types": "./index.d.ts",
   "files": [
-    "**/*"
+    "index.js",
+    "index.d.ts",
+    "openclaw-plugin-sdk-compat.d.ts",
+    "openclaw.plugin.json",
+    "secret-contract-api.js",
+    "secret-contract-api.d.ts",
+    "src",
+    "skills",
+    "scripts",
+    "assets",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "packageManager": "pnpm@10.32.1",
   "engines": {
@@ -24,9 +37,9 @@
   "dependencies": {
     "@larksuiteoapi/node-sdk": "^1.64.0",
     "@sinclair/typebox": "0.34.49",
-    "image-size": "^2.0.2",
+    "image-size": "^2.3.0",
     "undici-types": "^8.1.0",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "openclaw": ">=2026.8.1"
@@ -62,7 +75,7 @@
       "pluginApi": ">=0.1.0"
     },
     "build": {
-      "openclawVersion": "2026.8.1"
+      "openclawVersion": "2026.12.2"
     }
   },
   "devDependencies": {

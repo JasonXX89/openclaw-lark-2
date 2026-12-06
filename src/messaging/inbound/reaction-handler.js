@@ -59,6 +59,7 @@ const lark_logger_1 = require("../../core/lark-logger.js");
 const user_name_cache_1 = require("./user-name-cache.js");
 const dispatch_1 = require("./dispatch.js");
 const policy_1 = require("./policy.js");
+const gate_1 = require("./gate.js");
 const logger = (0, lark_logger_1.larkLogger)('inbound/reaction-handler');
 const REACTION_VERIFY_TIMEOUT_MS = 3_000;
 /**
@@ -233,6 +234,18 @@ async function handleFeishuReaction(params) {
     const isGroup = ctx.chatType === 'group';
     const groupConfig = isGroup ? (0, policy_1.resolveFeishuGroupConfig)({ cfg: accountFeishuCfg, groupId: ctx.chatId }) : undefined;
     const defaultGroupConfig = isGroup ? accountFeishuCfg?.groups?.['*'] : undefined;
+    const gateResult = await (0, gate_1.checkMessageGate)({
+        ctx,
+        accountFeishuCfg,
+        account,
+        accountScopedCfg,
+        log,
+        mentionSatisfied: true,
+    });
+    if (!gateResult.allowed) {
+        log(`feishu[${accountId}]: reaction rejected by message access policy (reason=${gateResult.reason ?? 'unknown'})`);
+        return;
+    }
     const historyLimit = Math.max(0, accountFeishuCfg?.historyLimit ?? accountScopedCfg.messages?.groupChat?.historyLimit ?? reply_history_1.DEFAULT_GROUP_HISTORY_LIMIT);
     // ---- Step E: Dispatch directly to agent ----
     try {

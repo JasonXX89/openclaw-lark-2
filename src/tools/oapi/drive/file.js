@@ -56,6 +56,7 @@ const fs = __importStar(require("node:fs/promises"));
 const path = __importStar(require("node:path"));
 const typebox_1 = require("@sinclair/typebox");
 const helpers_1 = require("../helpers.js");
+const local_file_policy_1 = require("../../../core/local-file-policy.js");
 // 分片上传配置
 const SMALL_FILE_THRESHOLD = 15 * 1024 * 1024; // 15MB，小于此大小使用一次上传
 // ---------------------------------------------------------------------------
@@ -353,12 +354,12 @@ function registerFeishuDriveFileTool(api) {
                         let fileSize;
                         // 优先使用 file_path
                         if (p.file_path) {
-                            log.info(`upload: reading from local file: ${p.file_path}`);
                             try {
+                                const localPath = await (0, local_file_policy_1.resolveAllowedLocalFilePath)(p.file_path, client.account.config);
                                 // 读取文件内容
-                                fileBuffer = await fs.readFile(p.file_path);
+                                fileBuffer = await fs.readFile(localPath);
                                 // 提取文件名（如果未提供）
-                                fileName = p.file_name || path.basename(p.file_path);
+                                fileName = p.file_name || path.basename(localPath);
                                 // 计算文件大小（如果未提供）
                                 fileSize = p.size || fileBuffer.length;
                                 log.info(`upload: file_name=${fileName}, size=${fileSize}, parent=${p.parent_node || '(root)'}`);
@@ -483,14 +484,16 @@ function registerFeishuDriveFileTool(api) {
                         // 如果提供了 output_path，保存到本地文件
                         if (p.output_path) {
                             try {
+                                const outputPath = await (0, local_file_policy_1.resolveAllowedLocalFilePath)(p.output_path, client.account.config);
                                 // output_path 必须是完整文件路径
                                 // 确保父目录存在
-                                await fs.mkdir(path.dirname(p.output_path), { recursive: true });
+                                await fs.mkdir(path.dirname(outputPath), { recursive: true });
+                                const safeOutputPath = await (0, local_file_policy_1.resolveAllowedLocalFilePath)(outputPath, client.account.config);
                                 // 写入文件
-                                await fs.writeFile(p.output_path, fileBuffer);
-                                log.info(`download: saved to ${p.output_path}`);
+                                await fs.writeFile(safeOutputPath, fileBuffer);
+                                log.info(`download: saved file ${path.basename(safeOutputPath)}`);
                                 return (0, helpers_1.json)({
-                                    saved_path: p.output_path,
+                                    saved_path: safeOutputPath,
                                     size: fileBuffer.length,
                                 });
                             }

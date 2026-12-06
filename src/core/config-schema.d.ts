@@ -98,6 +98,7 @@ export declare const FeishuAccountConfigSchema: z.ZodObject<{
         idleMs: z.ZodOptional<z.ZodNumber>;
     }, z.core.$strip>>;
     mediaMaxMb: z.ZodOptional<z.ZodNumber>;
+    localFileRoots: z.ZodOptional<z.ZodArray<z.ZodString>>;
     heartbeat: z.ZodOptional<z.ZodObject<{
         every: z.ZodOptional<z.ZodString>;
         activeHours: z.ZodOptional<z.ZodObject<{
@@ -251,6 +252,7 @@ export declare const FeishuConfigSchema: z.ZodObject<{
         idleMs: z.ZodOptional<z.ZodNumber>;
     }, z.core.$strip>>;
     mediaMaxMb: z.ZodOptional<z.ZodNumber>;
+    localFileRoots: z.ZodOptional<z.ZodArray<z.ZodString>>;
     heartbeat: z.ZodOptional<z.ZodObject<{
         every: z.ZodOptional<z.ZodString>;
         activeHours: z.ZodOptional<z.ZodObject<{
@@ -403,6 +405,7 @@ export declare const FeishuConfigSchema: z.ZodObject<{
             idleMs: z.ZodOptional<z.ZodNumber>;
         }, z.core.$strip>>;
         mediaMaxMb: z.ZodOptional<z.ZodNumber>;
+        localFileRoots: z.ZodOptional<z.ZodArray<z.ZodString>>;
         heartbeat: z.ZodOptional<z.ZodObject<{
             every: z.ZodOptional<z.ZodString>;
             activeHours: z.ZodOptional<z.ZodObject<{

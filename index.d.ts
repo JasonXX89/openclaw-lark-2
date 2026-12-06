@@ -7,6 +7,7 @@
  * Registers the Feishu channel and all tool families:
  * doc, wiki, drive, perm, bitable, task, calendar.
  */
+/// <reference path="./openclaw-plugin-sdk-compat.d.ts" />
 import type { OpenClawPluginApi } from 'openclaw/plugin-sdk';
 export { monitorFeishuProvider } from './src/channel/monitor';
 export { sendMessageFeishu, sendCardFeishu, updateCardFeishu, editMessageFeishu } from './src/messaging/outbound/send';

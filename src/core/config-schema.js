@@ -168,6 +168,7 @@ exports.FeishuAccountConfigSchema = zod_1.z.object({
     chunkMode: ChunkModeEnum.optional(),
     blockStreamingCoalesce: BlockStreamingCoalesceSchema,
     mediaMaxMb: zod_1.z.number().optional(),
+    localFileRoots: zod_1.z.array(zod_1.z.string()).optional(),
     heartbeat: HeartbeatSchema,
     replyMode: ReplyModeSchema,
     // streaming：兼容布尔（旧）与对象（新版官方规范化格式，2026.9.3 起）。

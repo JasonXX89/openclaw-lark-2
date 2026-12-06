@@ -54,6 +54,7 @@ const path = __importStar(require("node:path"));
 const typebox_1 = require("@sinclair/typebox");
 const helpers_1 = require("../helpers.js");
 const domains_1 = require("../../../core/domains.js");
+const local_file_policy_1 = require("../../../core/local-file-policy.js");
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
@@ -656,17 +657,20 @@ function registerFeishuSheetTool(api) {
                         }
                         // Step 3: 下载（如果指定了 output_path）
                         if (p.output_path) {
+                            const clientAccount = client.account.config;
+                            const outputPath = await (0, local_file_policy_1.resolveAllowedLocalFilePath)(p.output_path, clientAccount);
                             const dlRes = await client.invoke('feishu_sheet.export', (sdk, opts) => sdk.drive.exportTask.download({ path: { file_token: fileToken } }, opts), { as: 'user' });
                             const stream = dlRes.getReadableStream();
                             const chunks = [];
                             for await (const chunk of stream) {
                                 chunks.push(chunk);
                             }
-                            await fs.mkdir(path.dirname(p.output_path), { recursive: true });
-                            await fs.writeFile(p.output_path, Buffer.concat(chunks));
-                            log.info(`export: saved to ${p.output_path}`);
+                            await fs.mkdir(path.dirname(outputPath), { recursive: true });
+                            const safeOutputPath = await (0, local_file_policy_1.resolveAllowedLocalFilePath)(outputPath, clientAccount);
+                            await fs.writeFile(safeOutputPath, Buffer.concat(chunks));
+                            log.info(`export: saved file ${path.basename(safeOutputPath)}`);
                             return (0, helpers_1.json)({
-                                file_path: p.output_path,
+                                file_path: safeOutputPath,
                                 file_name: fileName,
                                 file_size: fileSize,
                             });

@@ -23,10 +23,11 @@
 
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 const { registerHooks } = require('module');
 
 // 诊断日志：stderr 在服务（schtasks）启动时看不到，写文件才能确证 hook 是否真跑。
-const LOG_FILE = 'C:/Users/zhang/AppData/Local/Temp/reasoning-hook.log';
+const LOG_FILE = path.join(os.tmpdir(), 'openclaw-lark-2-reasoning-hook.log');
 function log(msg) {
     const line = `[${new Date().toISOString()}] pid=${process.pid} ${msg}\n`;
     try { fs.appendFileSync(LOG_FILE, line); } catch (e) { /* ignore */ }
