@@ -1,7 +1,7 @@
 {
   "name": "@mirr0ch1/openclaw-lark-2",
-  "version": "2026.12.2",
-  "description": "OpenClaw 2.0 (2026.8.1 ~ 2026.12.2+) 专属飞书/Lark 渠道插件 — 原生 Segment 流式卡片、思考流与工具折叠时间线、完整多账号支持",
+  "version": "2026.12.10",
+  "description": "OpenClaw 2.0 (2026.8.1 ~ 2026.12.10+) 专属飞书/Lark 渠道插件 — 原生 Segment 流式卡片、思考流与工具折叠时间线、完整多账号支持",
   "exports": {
     ".": {
       "types": "./index.d.ts",
@@ -75,7 +75,7 @@
       "pluginApi": ">=0.1.0"
     },
     "build": {
-      "openclawVersion": "2026.12.2"
+      "openclawVersion": "2026.12.10"
     }
   },
   "devDependencies": {

@@ -1,8 +1,8 @@
 # openclaw-lark-2
  
-**OpenClaw 2.0（适用版本：2026.8.1 ~ 2026.12.2+）专属飞书 / Lark 渠道插件** · An OpenClaw 2.0 (compatible with 2026.8.1 ~ 2026.12.2+) Feishu/Lark channel plugin, adapted from `@larksuite/openclaw-lark`.
+**OpenClaw 2.0（适用版本：2026.8.1 ~ 2026.12.10+）专属飞书 / Lark 渠道插件** · An OpenClaw 2.0 (compatible with 2026.8.1 ~ 2026.12.10+) Feishu/Lark channel plugin, adapted from `@larksuite/openclaw-lark`.
  
-深度适配 OpenClaw 2.0+ SDK 与最新 2026.12.2 架构：原生 Segment 流式卡片引擎、思考流与工具折叠时间线、防爆卡预算控制、多账号与群聊流式完整支持。 / Fully adapted to OpenClaw 2.0+ SDK (verified on OpenClaw 2026.12.2) with native Segment-driven streaming cards, thinking & tool workflow timelines, and full multi-account support.
+深度适配 OpenClaw 2.0+ SDK 与最新 2026.12.10 架构：原生 Segment 流式卡片引擎、思考流与工具折叠时间线、防爆卡预算控制、多账号与群聊流式完整支持。 / Fully adapted to OpenClaw 2.0+ SDK (verified on OpenClaw 2026.12.10) with native Segment-driven streaming cards, thinking & tool workflow timelines, and full multi-account support.
 
 ---
 
@@ -33,6 +33,7 @@
 
 | 版本 / Version | 日期 / Date | 说明 / Notes |
 |---|---|---|
+| **2026.12.10** | 2026-12-12 | 支持 OpenClaw 2026.12.10 正式版，并更新适用版本范围。|
 | **2026.12.2** | 2026-12-06 | 对齐本机 OpenClaw 2026.12.2；限制本地文件工具读写范围，补全消息准入与转发内容边界检查，并更新依赖。|
 | **2026.11.6** | 2026-11-23 | 对齐宿主 OpenClaw 2026.11.6 生产版本；全量 21 项 Plugin-SDK 导出验证与 15 文件 162 项自动化测试 100% 通过；明确标注适用范围（2026.8.1 ~ 2026.11.6+）|
 | **2026.11.3** | 2026-11-14 | 对齐宿主 OpenClaw 2026.11.3 生产版本；全量 21 项 Plugin-SDK 导出验证与 15 文件 162 项自动化测试 100% 通过；明确标注适用范围（2026.8.1 ~ 2026.11.3+）|
@@ -54,7 +55,7 @@
 
 ```bash
 # 方式 A：直接安装发布包（推荐）/ Recommended
-npm pack && openclaw plugins install mirr0ch1-openclaw-lark-2-2026.12.2.tgz
+npm pack && openclaw plugins install mirr0ch1-openclaw-lark-2-2026.12.10.tgz
 
 # 方式 B：从源码安装 / From source
 git clone https://github.com/JasonXX89/openclaw-lark-2.git
